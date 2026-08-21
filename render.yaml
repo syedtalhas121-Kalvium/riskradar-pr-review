@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: riskradar-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: riskradar-ui
+          property: host
+          envVarKey: FRONTEND_URL
+      - key: PUBLIC_APP_URL
+        fromService:
+          type: web
+          name: riskradar-ui
+          property: host
+
+  - type: web
+    name: riskradar-ui
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: riskradar-api
+          property: host

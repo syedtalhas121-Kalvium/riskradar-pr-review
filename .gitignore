@@ -1,0 +1,25 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.DS_Store
+*.log
+.vscode/
+.idea/
+coverage/
+
+# Local recordings and generated artifacts
+*.mp4
+*.webm
+*.mov
+submission-video/
+
+# OS/editor files
+Thumbs.db
+
+# Keep dependency lockfiles committed for reproducible builds.
+!package-lock.json
+!pnpm-lock.yaml
+!yarn.lock
+
